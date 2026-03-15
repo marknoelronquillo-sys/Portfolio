@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mark Noel Ronquillo — Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Nunito:wght@400;600&display=swap');
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 40%, #93c5fd 100%);
+      min-height: 100vh;
+      padding: 30px 20px;
+      color: #333;
+    }
+
+    .wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 260px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 30px;
+    }
+
+    .sidebar-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(100,100,200,0.12);
+    }
+
+    .profile-img {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #4a6cf7;
+      display: block;
+      margin: 0 auto 14px;
+      background: #e0e7ff;
+    }
+
+    .profile-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #4a6cf7;
+      text-align: center;
+      margin-bottom: 2px;
+    }
+
+    .profile-course {
+      font-size: 12px;
+      color: #888;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .sidebar-hr { border: none; border-top: 2px dashed #e2e8f8; margin: 16px 0; }
+
+    .sidebar-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #9b8ef7;
+      margin-bottom: 10px;
+    }
+
+    .info-row { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+    .info-item { display: flex; flex-direction: column; }
+    .info-item span:first-child { font-size: 10px; color: #aaa; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .info-item span:last-child { color: #333; font-weight: 600; }
+
+    /* Activity nav links in sidebar */
+    .act-nav { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+    .act-nav-item {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      color: #4a6cf7;
+      background: #f0f4ff;
+      cursor: pointer;
+      border: 1.5px solid #c5d3ff;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .act-nav-item:hover, .act-nav-item.active {
+      background: linear-gradient(90deg, #4a6cf7, #6a8eff);
+      color: #fff;
+      border-color: #4a6cf7;
+    }
+    .act-nav-sub { font-size: 10px; opacity: 0.7; font-weight: 400; }
+
+    /* ── MAIN CONTENT ── */
+    .main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .welcome-badge {
+      display: block;
+      text-align: center;
+      background: linear-gradient(90deg, #4a6cf7, #6a8eff);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      padding: 12px 20px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      letter-spacing: 0.03em;
+    }
+
+    /* Activity panels */
+    .activity {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(100,100,200,0.10);
+      border: 1.5px solid #c5d3ff;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .activity.active { display: block; }
+
+    .activity-header {
+      background: linear-gradient(90deg, #4a6cf7, #6a8eff);
+      padding: 14px 20px;
+    }
+    .activity-header h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+    }
+    .activity-header p {
+      font-size: 10px;
+      color: rgba(255,255,255,0.78);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-top: 2px;
+    }
+
+    .question-block {
+      padding: 14px 20px;
+      background: #f0f4ff;
+      border-bottom: 1px solid #dce5ff;
+    }
+    .question-block:last-child { border-bottom: none; }
+    .question { font-size: 13px; color: #444; margin-bottom: 10px; font-weight: 600; }
+
+    .output {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+    /* Replace PASTE_IMAGE_HERE with your image filename e.g. image/Picture1.png */
+    .output img { width: 100%; border-radius: 4px; display: block; }
+
+    @media (max-width: 700px) {
+      .wrapper { flex-direction: column; }
+      .sidebar { width: 100%; position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- ── SIDEBAR ── -->
+  <div class="sidebar">
+    <div class="sidebar-card">
+
+      <!-- Replace PASTE_PHOTO_HERE with your photo e.g. image/photo.jpg -->
+      <img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\38ffc1b7-57b5-4705-a98d-db3fe0de9dc8.jpg" alt="Profile" class="profile-img" onerror="this.style.display='none'">
+      <div class="profile-name">Mark Noel Ronquillo</div>
+      <div class="profile-course">BSinfotech — INF-3C</div>
+
+      <div class="sidebar-hr"></div>
+
+      <div class="sidebar-label">Student Info</div>
+      <div class="info-row">
+        <div class="info-item"><span>Name</span><span>Mark Noel Ronquillo</span></div>
+        <div class="info-item"><span>Section</span><span>INF-3C</span></div>
+        <div class="info-item"><span>Course</span><span>BSinfotech</span></div>
+        <div class="info-item"><span>School</span><span>NEMSU</span></div>
+      </div>
+
+      <div class="sidebar-hr"></div>
+
+      <div class="sidebar-label">Activities</div>
+      <div class="act-nav">
+        <div class="act-nav-item active" onclick="showAct(1, this)">
+          Activity 1 <span class="act-nav-sub">Introduction to HTML</span>
+        </div>
+        <div class="act-nav-item" onclick="showAct(2, this)">
+          Activity 2 <span class="act-nav-sub">HTML Text Formatting</span>
+        </div>
+        <div class="act-nav-item" onclick="showAct(3, this)">
+          Activity 3 <span class="act-nav-sub">HTML Special Tags</span>
+        </div>
+        <div class="act-nav-item" onclick="showAct(4, this)">
+          Activity 4 <span class="act-nav-sub">HTML Links</span>
+        </div>
+        <div class="act-nav-item" onclick="showAct(5, this)">
+          Activity 5 <span class="act-nav-sub">HTML Images</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── MAIN ── -->
+  <div class="main">
+
+    <p class="welcome-badge">Web Development Activities Portfolio</p>
+
+    <!-- ACTIVITY 1 — replace each PASTE_IMAGE_HERE with your image path -->
+    <div class="activity active" id="act-1">
+      <div class="activity-header">
+        <h2>Activity 1</h2>
+        <p>Introduction to HTML</p>
+      </div>
+      <div class="question-block">
+        <div class="question">• Create a webpage that prints your name to the screen.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture1.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Create a webpage that prints the numbers 1 - 10 to the screen.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture2.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Create a webpage and set its title to "This is a webpage".</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture4.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Create a webpage that prints "When was this webpage created? Check page's title for the answer." and set the title to the current date.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture5.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Create a webpage that prints any text of your choosing without a head section.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture6.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Repeat the previous exercise but include a head section.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture7.jpg" alt="Output"></div>
+      </div>
+    </div>
+
+    <!-- ACTIVITY 2 -->
+    <div class="activity" id="act-2">
+      <div class="activity-header">
+        <h2>Activity 2</h2>
+        <p>HTML Text Formatting</p>
+      </div>
+      <div class="question-block">
+        <div class="question">• Print your name in green.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture8.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Print the numbers 1 - 10, each number being a different color.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture9.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Print your name in a Tahoma font.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture10.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Print a paragraph with 4 - 5 sentences, each sentence a different font.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture11.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Print a paragraph describing a book; underline names and titles, bold and italicize adjectives.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture12.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Print your name with every letter being a different heading size.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture13.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Print two lists — one ordered, one unordered.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture14.jpg" alt="Output"></div>
+      </div>
+    </div>
+
+    <!-- ACTIVITY 3 -->
+    <div class="activity" id="act-3">
+      <div class="activity-header">
+        <h2>Activity 3</h2>
+        <p>HTML Special Tags</p>
+      </div>
+      <div class="question-block">
+        <div class="question">• Print the squares of numbers 1 - 20 with superscripted 2.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture15.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Print 10 names with subscripted order numbers, then print the alphabetized list — both with &lt;h1&gt; headings.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture16.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Print two indented paragraphs using &amp;nbsp;</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture17.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Print two lists — one ordered, one unordered.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture18.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Print an h1 heading, a 100% horizontal line, and a related paragraph.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture19.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Print some preformatted text using the &lt;pre&gt; tag.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture20.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Print a long quote and a short quote with cited authors.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture21.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Print deleted and inserted text.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture22.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Print a definition list with 5 items.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture23.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Print two addresses in envelope format.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture24.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Print ten acronyms and abbreviations with their full meaning.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture24.jpg" alt="Output"></div>
+      </div>
+    </div>
+
+    <!-- ACTIVITY 4 -->
+    <div class="activity" id="act-4">
+      <div class="activity-header">
+        <h2>Activity 4</h2>
+        <p>HTML Links</p>
+      </div>
+      <div class="question-block">
+        <div class="question">• Create links to various search engines.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture25.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Create links to five different websites that open in a new window.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture26.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Create a page with a link at the top that jumps to the bottom.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture27.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Create a page with a link at the bottom that jumps to the top.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture28.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Create a page with links to jump from top to bottom and back.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture29.jpg" alt="Output"></div>
+      </div>
+    </div>
+
+    <!-- ACTIVITY 5 -->
+    <div class="activity" id="act-5">
+      <div class="activity-header">
+        <h2>Activity 5</h2>
+        <p>HTML Images</p>
+      </div>
+      <div class="question-block">
+        <div class="question">• Display five different images with titles and two line breaks between each.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture30.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Display an image with a border of size 2, width 200, and height 200.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture31.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Display an image that links to a search engine and opens in a new window.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture32.jpg" alt="Output"></div>
+      </div>
+      <div class="question-block">
+        <div class="question">• Display an image that links to itself and displays alone in the browser.</div>
+        <div class="output"><img src="c:\Users\Acer\OneDrive\Desktop\Mark\image\Picture33.jpg" alt="Output"></div>
+      </div>
+    </div>
+
+  </div><!-- end main -->
+</div><!-- end wrapper -->
+
+<script>
+  function showAct(num, el) {
+    // hide all activities
+    document.querySelectorAll('.activity').forEach(a => a.classList.remove('active'));
+    // remove active from all nav items
+    document.querySelectorAll('.act-nav-item').forEach(n => n.classList.remove('active'));
+    // show selected
+    document.getElementById('act-' + num).classList.add('active');
+    el.classList.add('active');
+    // scroll main to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
